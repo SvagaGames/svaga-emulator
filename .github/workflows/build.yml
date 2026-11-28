@@ -34,11 +34,16 @@ jobs:
           path: app/src/main/jniLibs
           key: cores-${{ hashFiles('fetch-cores.sh') }}
       - run: bash fetch-cores.sh
-      - run: gradle assembleRelease --no-daemon --console=plain
+      # GitHub / RuStore / GetApps / AppGallery get APKs, Google Play gets an App Bundle; one key for all
+      - run: gradle :app:assembleGithubRelease :app:assembleRustoreRelease :app:assembleGetappsRelease :app:assembleAppgalleryRelease :app:bundlePlayRelease --no-daemon --console=plain
       - name: Collect files
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/*.apk out/SvagaEmulator.apk
+          cp app/build/outputs/apk/github/release/*.apk out/SvagaEmulator.apk
+          cp app/build/outputs/apk/rustore/release/*.apk out/SvagaEmulator-rustore.apk
+          cp app/build/outputs/apk/getapps/release/*.apk out/SvagaEmulator-getapps.apk
+          cp app/build/outputs/apk/appgallery/release/*.apk out/SvagaEmulator-appgallery.apk
+          cp app/build/outputs/bundle/playRelease/*.aab out/SvagaEmulator-play.aab
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
@@ -53,7 +58,7 @@ jobs:
           VERSION=$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | cut -d'"' -f2)
           TAG="v$VERSION"
           NOTES="Svaga Emulator $VERSION"
-          [ -f CHANGELOG.md ] && NOTES="$(awk '/^## /{n++} n==1' CHANGELOG.md)"
+          [ -f CHANGELOG.md ] && NOTES="$(awk '/^## /{n++} n==1' CHANGELOG.md | sed -E 's/ \((сборка|build) [0-9]+\)//')"
           # hidden build number: every build is 1.0, so the app compares builds by this, never shows it
           CODE=$(grep -o 'versionCode = [0-9]*' app/build.gradle.kts | grep -o '[0-9]*')
           NOTES="$(printf '%s\n\n<!-- vc:%s -->' "$NOTES" "$CODE")"

@@ -780,6 +780,7 @@ class MainActivity : ComponentActivity() {
                     }, Modifier.fillMaxWidth(), kind = BtnKind.Ghost, accent = Cyan)
                 }
             }
+            if (EmuUpdate.selfUpdating) {
             Spacer(Modifier.height(16.dp))
             SvCard(Modifier.fillMaxWidth(), onClick = {
                 when {
@@ -799,6 +800,7 @@ class MainActivity : ComponentActivity() {
                         else -> stringResource(R.string.update_hint)
                     },
                 )
+            }
             }
             Spacer(Modifier.height(16.dp))
             SvCard(Modifier.fillMaxWidth()) {

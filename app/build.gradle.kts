@@ -31,8 +31,19 @@ android {
         minSdk = 26
         targetSdk = 36
         ndk { abiFilters += "arm64-v8a" }
-        versionCode = 10
+        versionCode = 11
         versionName = "1.0"
+    }
+
+    // one code base, a build per store: only "github" downloads its own updates (Google Play forbids it);
+    // the others are updated by their store
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") { dimension = "store"; buildConfigField("String", "STORE", "\"github\"") }
+        create("play") { dimension = "store"; buildConfigField("String", "STORE", "\"play\"") }
+        create("rustore") { dimension = "store"; buildConfigField("String", "STORE", "\"rustore\"") }
+        create("getapps") { dimension = "store"; buildConfigField("String", "STORE", "\"getapps\"") }
+        create("appgallery") { dimension = "store"; buildConfigField("String", "STORE", "\"appgallery\"") }
     }
 
     if (hasKey) {

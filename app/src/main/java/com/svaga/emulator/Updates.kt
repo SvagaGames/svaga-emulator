@@ -44,7 +44,11 @@ object EmuUpdate {
     /** The hidden build number decides (all builds are named 1.0); the name is compared only for old releases without one. */
     private fun newerBuild(v: String, code: Int?) = if (code != null) code > BuildConfig.VERSION_CODE else isNewer(v, BuildConfig.VERSION_NAME)
 
+    /** Only the GitHub build updates itself; store builds are updated by their store. */
+    val selfUpdating: Boolean get() = BuildConfig.STORE == "github"
+
     fun check(ctx: Context, manual: Boolean) {
+        if (!selfUpdating) return
         val prefs = ctx.getSharedPreferences("svaga_updates", Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
         if (!manual && now - prefs.getLong("last_check", 0) < 6 * 3600 * 1000L) {
