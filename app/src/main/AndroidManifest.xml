@@ -26,6 +26,12 @@
                 <action android:name="com.svaga.emulator.PLAY" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- Sent by Svaga Vault: a game file (content URI with read permission) to import and start -->
+            <intent-filter>
+                <action android:name="com.svaga.emulator.IMPORT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
         </activity>
 
         <activity

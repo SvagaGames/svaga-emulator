@@ -90,6 +90,17 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(i: Intent?) {
+        if (i?.action == "com.svaga.emulator.IMPORT") {
+            val uri = i.data ?: return
+            CoroutineScope(Dispatchers.Main).launch {
+                val res = runCatching { withContext(Dispatchers.IO) { store.import(listOf(uri)) } }.getOrNull()
+                roms = store.all()
+                val rom = res?.added?.firstOrNull()
+                    ?: roms.firstOrNull { r -> i.getStringExtra("title")?.let { t -> r.title.equals(t, true) } == true }
+                if (rom != null) play(rom) else Toast.makeText(this@MainActivity, R.string.import_none, Toast.LENGTH_LONG).show()
+            }
+            return
+        }
         if (i?.action != "com.svaga.emulator.PLAY") return
         val gameId = i.getIntExtra("gameId", -1).takeIf { it > 0 } ?: return
         val name = i.getStringExtra("gameName") ?: ""

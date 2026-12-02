@@ -84,6 +84,7 @@
     <string name="account_benefits">Со Svaga ID время в играх попадает в профиль Svaga Archive, видны другие игроки, можно ставить оценки.</string>
     <string name="get_archive">Скачать Svaga Archive</string>
     <string name="download_unknown_format">%1$s: неизвестный тип файла</string>
+    <string name="import_none">Игра уже есть в библиотеке или её формат не поддерживается</string>
     <string name="download_done">%1$s теперь на полке</string>
     <string name="download_failed">Не удалось скачать игру</string>
     <string name="launch_can_download">Игры «%1$s» пока нет на полке, но её можно скачать из Svaga.</string>
